@@ -4,11 +4,11 @@ import RateLimiterui from "../components/RateLimiterui";
 import api from "../lib/axios";
 import toast from "react-hot-toast";  
 import NoteCard from "../components/NoteCard";
-import NotesNoteFound from "../components/NotesNotFound";
+import NotesNotFound from "../components/NotesNotFound";
 
 const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
-  const [notes, setNotes] = useState([]); // always array
+  const [notes, setNotes] = useState([]); 
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const HomePage = () => {
         )}
 
         {!loading && notes.length === 0 && !isRateLimited && (
-          <NotesNoteFound />
+          <NotesNotFound />
         )}
 
         {!loading && notes.length > 0 && !isRateLimited && (
